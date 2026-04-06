@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عن ركنه</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --primary:#2d69ff;
+    --primary-dark:#1e4fd8;
+    --surface:#ffffff;
+    --surface-soft:#f3f6ff;
+    --text:#1f2937;
+    --radius:24px;
+    --shadow:0 12px 28px rgba(45,105,255,0.22);
+    --font-ar:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    --font-en:'Poppins','Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+html, body{
+    font-family: var(--font-ar);
+}
+:lang(en),
+.en,
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"]{
+    font-family: var(--font-en);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:var(--font-ar);
+    background:var(--surface-soft);
+    color:var(--text);
+}
+
+/* ===== الجزء العلوي ===== */
+.top-section{
+    background:var(--primary);
+    height:150px;
+    display:flex;
+    border-radius: 0px 0px 35px 35px;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    color:#fff;
+    text-align:center;
+}
+
+/* مكان الشعار */
+.logo-box{
+    width:220px;
+    height:80px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:10px;
+}
+
+/* ضع شعارك هنا */
+.logo-box img{
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+}
+
+/* ===== الكارد ===== */
+
+.card h1{
+    font-family: var(--font-ar);
+    font-size:48px;
+    margin-bottom:40px;
+    font-weight:800;
+    color:var(--text);
+    text-align: center;
+    margin: 60px auto 0 auto;
+}
+
+.card p{
+    font-family: var(--font-ar);
+    font-size:26px;
+    line-height:1.8;
+    font-weight:700;
+    color:var(--text);
+    max-width:900px;
+    margin: 60px auto 0 auto;
+}
+
+/* ===== الزر ===== */
+.home-btn{
+    background:var(--primary);
+    font-family: var(--font-ar);
+    color:#fff;
+    padding:22px 60px;
+    font-size:26px;
+    font-weight:700;
+    border:none;
+    border-radius:18px;
+    transition:0.3s;
+    box-shadow:var(--shadow);
+    display: block;
+    margin: 50px auto 0 auto;
+}
+
+.home-btn:hover{
+    transform:translateY(-4px);
+    background:var(--primary-dark);
+}
+
+@media(max-width:768px){
+    .card h1{
+        font-size:36px;
+    }
+
+    .card p{
+        font-size:20px;
+    }
+
+    .home-btn{
+        font-size:20px;
+        padding:18px 40px;
+    }
+}
+
+@media(max-width:480px){
+    .top-section{
+        height:128px;
+        border-radius:0 0 22px 22px;
+    }
+    .logo-box{
+        width:168px;
+        height:60px;
+    }
+    .card h1{
+        font-size:28px;
+        margin-top:34px;
+        margin-bottom:20px;
+    }
+    .card p{
+        font-size:17px;
+        line-height:1.7;
+        margin:0 auto;
+        padding:0 14px;
+    }
+    .home-btn{
+        width:92%;
+        max-width:320px;
+        margin-top:28px;
+        font-size:18px;
+        padding:14px 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-section">
+    
+    <!-- 🔹 ضع شعارك هنا -->
+    <div class="logo-box">
+        <!-- مثال -->
+        <img src="images/raknah white.svg" alt="شعار مكاني">
+    </div>
+
+</div>
+
+<div class="card">
+
+    <p> "ركنه.. لأن وقتك أغلى من إنك تضيعه في البحث"</p>
+    <p>
+     ركنه هي منصتك الذكية لحجز موقف لسيارتك بفاعلية. هدفنا الأساسي أن تغادر منزلك وأنت مطمئن تماماً، بعيداً عن عشوائية البحث أو الاعتماد على الحظ؛ فمكانك محجوز مسبقاً وينتظر وصولك، مما يوفر وقتك ويضمن لك تجربة وصول سلسة وخالية من التوتر.
+    </p>
+
+    <button type="button" class="home-btn" onclick="window.location.href='dashboard.html'">
+        الصفحة الرئيسية
+    </button>
+</div>
+
+</body>
+</html>

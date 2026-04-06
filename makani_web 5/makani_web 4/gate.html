@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوابة المواقف - ركنه</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#2d69ff;
+  --primary-dark:#1e4fd8;
+  --surface:#ffffff;
+  --surface-soft:#eef2ff;
+  --text:#1f2937;
+  --shadow:0 12px 28px rgba(45,105,255,0.22);
+  --font-ar:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+  --font-en:'Poppins','Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+html,body{font-family:var(--font-ar);}
+:lang(en),input[type="number"]{font-family:var(--font-en);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  min-height:100vh;
+  background:var(--primary);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+.card{
+  width:min(100%,500px);
+  background:var(--surface);
+  border-radius:22px;
+  box-shadow:var(--shadow);
+  padding:28px 20px;
+  text-align:center;
+}
+h1{
+  color:var(--text);
+  font-size:34px;
+  margin-bottom:12px;
+}
+p{
+  color:#6b7280;
+  margin-bottom:18px;
+  font-size:17px;
+}
+.otp-input{
+  width:100%;
+  border:2px solid var(--primary);
+  border-radius:14px;
+  padding:14px 12px;
+  font-size:30px;
+  text-align:center;
+  letter-spacing:6px;
+  outline:none;
+  margin-bottom:14px;
+  background:var(--surface-soft);
+}
+.otp-input:focus{border-color:var(--primary-dark);}
+.btn{
+  width:100%;
+  border:none;
+  border-radius:14px;
+  padding:14px;
+  font-size:20px;
+  font-weight:700;
+  cursor:pointer;
+  color:#fff;
+  background:var(--primary);
+  box-shadow:var(--shadow);
+}
+.btn:hover{background:var(--primary-dark);}
+.status{
+  min-height:24px;
+  margin-top:12px;
+  font-size:15px;
+  color:#dc2626;
+}
+.ok{color:#16a34a;}
+.login-box{
+  margin-top:12px;
+  padding:12px;
+  border:1px dashed #cbd5e1;
+  border-radius:12px;
+}
+.login-input{
+  width:100%;
+  margin:6px 0;
+  padding:10px 12px;
+  border:2px solid #c7d2fe;
+  border-radius:10px;
+  font-size:16px;
+}
+.login-btn{
+  width:100%;
+  margin-top:6px;
+  border:none;
+  border-radius:10px;
+  padding:10px;
+  font-size:16px;
+  font-weight:700;
+  color:#fff;
+  background:#1e4fd8;
+  cursor:pointer;
+}
+.welcome{
+  display:none;
+  margin-top:14px;
+  background:#e8f7ec;
+  border:2px solid #16a34a;
+  border-radius:14px;
+  padding:12px;
+  color:#166534;
+  font-weight:700;
+}
+.welcome-icon{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  margin:0 auto 8px;
+  background:#16a34a;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:24px;
+}
+@media (max-width:640px){
+  h1{font-size:28px;}
+  .otp-input{font-size:24px;letter-spacing:4px;}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>بوابة المواقف</h1>
+  <p>ادخل رمز الحجز (OTP) لفتح البوابة</p>
+  <input id="otpInput" class="otp-input" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="------" maxlength="6" autocomplete="one-time-code">
+  <button id="openGateBtn" class="btn" type="button">فتح البوابة</button>
+  <div id="loginBox" class="login-box" style="display:none;">
+    <input id="gateEmail" class="login-input" type="email" placeholder="البريد الإلكتروني">
+    <input id="gatePassword" class="login-input" type="password" placeholder="كلمة المرور">
+    <button id="gateLoginBtn" class="login-btn" type="button">تسجيل دخول للبوابة</button>
+  </div>
+  <div id="statusText" class="status"></div>
+  <div id="welcomeBox" class="welcome">
+    <div class="welcome-icon">✓</div>
+    <div>حياك الله</div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey: "AIzaSyBuAEaKTNcxqX0bmjvLMNzYvb4wKSkVUE4",
+  authDomain: "makani-platform.firebaseapp.com",
+  databaseURL: "https://makani-platform-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "makani-platform"
+});
+
+const db          = firebase.database();
+const auth        = firebase.auth();
+const otpInput    = document.getElementById("otpInput");
+const statusText  = document.getElementById("statusText");
+const openGateBtn = document.getElementById("openGateBtn");
+const welcomeBox  = document.getElementById("welcomeBox");
+const loginBox    = document.getElementById("loginBox");
+const gateEmail   = document.getElementById("gateEmail");
+const gatePassword= document.getElementById("gatePassword");
+const gateLoginBtn= document.getElementById("gateLoginBtn");
+
+let gateUser = null;
+
+// ─── دوال مساعدة ────────────────────────────────────────────────
+function showStatus(msg, ok) {
+  statusText.textContent = msg;
+  statusText.className = ok ? "status ok" : "status";
+}
+
+function showWelcome() {
+  welcomeBox.style.display = "block";
+}
+
+function parseArabicStartHourLabel(label) {
+  if (!label || typeof label !== "string") return null;
+  const parts = label.trim().split(" ");
+  if (parts.length < 2) return null;
+  const hour   = parseInt(parts[0].split(":")[0], 10);
+  const suffix = parts[1];
+  if (Number.isNaN(hour)) return null;
+  let h24 = hour;
+  if (suffix === "م" && hour !== 12) h24 += 12;
+  if (suffix === "ص" && hour === 12) h24 = 0;
+  return h24;
+}
+
+function bookingStartDate(entry) {
+  if (!entry || !entry.date) return null;
+  const monthMap = {
+    "يناير":0,"فبراير":1,"مارس":2,"ابريل":3,"أبريل":3,
+    "مايو":4,"يونيو":5,"يوليو":6,"اغسطس":7,"أغسطس":7,
+    "سبتمبر":8,"اكتوبر":9,"أكتوبر":9,"نوفمبر":10,"ديسمبر":11
+  };
+  const dateParts = String(entry.date).trim().split(" ");
+  if (dateParts.length < 3) return null;
+  const day   = parseInt(dateParts[0], 10);
+  const month = monthMap[dateParts[1]];
+  const year  = parseInt(dateParts[2], 10);
+  if (Number.isNaN(day) || Number.isNaN(year) || month === undefined) return null;
+  let hour = (typeof entry.startHour === "number")
+    ? entry.startHour
+    : parseArabicStartHourLabel(entry.start);
+  if (hour === null || Number.isNaN(hour)) return null;
+  return new Date(year, month, day, hour, 0, 0, 0);
+}
+
+function canOpenGateNow(entry) {
+  const startAt = bookingStartDate(entry);
+  if (!startAt) return { ok: false, message: "تعذر قراءة وقت الحجز لهذا الرمز" };
+  const openFrom  = new Date(startAt.getTime() - 10 * 60 * 1000);
+  const now       = new Date();
+  if (now < openFrom) {
+    const remainMin = Math.ceil((openFrom - now) / 60000);
+    return {
+      ok: false,
+      message: "لا يمكن فتح البوابة الآن. يسمح قبل الحجز بـ10 دقائق. المتبقي: " + remainMin + " دقيقة"
+    };
+  }
+  return { ok: true, message: "" };
+}
+
+// ─── تسجيل الدخول ───────────────────────────────────────────────
+auth.onAuthStateChanged(user => {
+  gateUser = user || null;
+  loginBox.style.display = gateUser ? "none" : "block";
+});
+
+gateLoginBtn.addEventListener("click", () => {
+  const email    = gateEmail.value.trim();
+  const password = gatePassword.value;
+  if (!email || !password) {
+    showStatus("اكتب البريد وكلمة المرور أولًا", false);
+    return;
+  }
+  auth.signInWithEmailAndPassword(email, password)
+    .then(() => {
+      showStatus("تم تسجيل الدخول للبوابة", true);
+      gatePassword.value = "";
+    })
+    .catch(err => showStatus("فشل تسجيل الدخول: " + (err?.message || ""), false));
+});
+
+// ─── فتح البوابة ─────────────────────────────────────────────────
+openGateBtn.addEventListener("click", () => {
+  const enteredOtp = otpInput.value.replace(/\D/g, "").trim();
+
+  if (!enteredOtp) {
+    showStatus("ادخل رمز OTP أولًا", false);
+    return;
+  }
+  if (!gateUser) {
+    showStatus("سجل دخول الحساب صاحب الحجز أولًا", false);
+    loginBox.style.display = "block";
+    return;
+  }
+
+  welcomeBox.style.display = "none";
+  openGateBtn.disabled = true;
+  showStatus("جاري التحقق...", true);
+
+  db.ref("bookings/" + gateUser.uid).once("value")
+    .then(snapshot => {
+      const entry = snapshot.val() || null;
+
+      // تحقق من وجود حجز نشط
+      if (!entry || !entry.spot || entry.status !== "active") {
+        showStatus("لا يوجد حجز نشط مرتبط بهذا الحساب", false);
+        openGateBtn.disabled = false;
+        return;
+      }
+
+      // تحقق من OTP
+      if (String(entry.otp) !== enteredOtp) {
+        showStatus("رمز OTP غير صحيح", false);
+        openGateBtn.disabled = false;
+        return;
+      }
+
+      // تحقق من نافذة الوقت (10 دقائق قبل الحجز)
+      const gateWindow = canOpenGateNow(entry);
+      if (!gateWindow.ok) {
+        showStatus(gateWindow.message, false);
+        openGateBtn.disabled = false;
+        return;
+      }
+
+      // ✅ كل شيء صحيح — أرسل أمر الفتح للـ ESP32
+      const commandId = Date.now().toString();
+
+      db.ref("hardware/gate_command").set({
+        action:    "open",
+        commandId: commandId,
+        spot:      String(entry.spot),
+        otp:       String(entry.otp)
+      })
+      .then(() => {
+        // حدّث حالة الحجز إلى "entered"
+        return db.ref("bookings/" + gateUser.uid).update({ status: "entered" });
+      })
+      .then(() => {
+        showStatus("تم إرسال أمر فتح البوابة ✓", true);
+        showWelcome();
+        otpInput.value = "";
+        openGateBtn.disabled = false;
+      })
+      .catch(err => {
+        showStatus("تعذر إرسال الأمر، حاول مرة أخرى", false);
+        console.error(err);
+        openGateBtn.disabled = false;
+      });
+
+    })
+    .catch(err => {
+      if (err?.code === "PERMISSION_DENIED") {
+        showStatus("صلاحية الوصول مرفوضة", false);
+      } else {
+        showStatus("تعذر التحقق من الرمز، حاول مرة أخرى", false);
+      }
+      console.error(err);
+      openGateBtn.disabled = false;
+    });
+});
+</script>
+
+</body>
+</html>

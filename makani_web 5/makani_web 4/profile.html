@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الملف الشخصي</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --primary:#2d69ff;
+    --primary-dark:#1e4fd8;
+    --surface:#ffffff;
+    --surface-soft:#f3f6ff;
+    --text:#1f2937;
+    --radius:24px;
+    --shadow:0 12px 28px rgba(45,105,255,0.22);
+    --font-ar:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    --font-en:'Poppins','Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+html, body{
+    font-family: var(--font-ar);
+}
+:lang(en),
+.en,
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"]{
+    font-family: var(--font-en);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:var(--font-ar);
+    background:var(--surface-soft);
+    font-weight: bold;
+    min-height:100vh;
+    padding-bottom:16px;
+}
+
+/* ===== الجزء العلوي ===== */
+.top-section{
+    background:var(--primary);
+    height:220px;
+    text-align:center;
+    color:#fff;
+    padding-top:20px;
+    position:relative;
+}
+
+.profile-icon{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 15px auto;
+    font-size:65px;
+    backdrop-filter:blur(10px);
+}
+
+.username{
+    font-family:var(--font-ar);
+    font-size:30px;
+    font-weight:600;
+    transition:0.3s;
+    font-weight: bold;
+    border-radius:15px;
+}
+
+/* ===== الكارد ===== */
+.card{
+    background:var(--surface);
+    width:92%;
+    max-width:480px;
+    margin:30px auto 0 auto;
+    padding:40px 30px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    text-align:center;
+}
+
+.card h2{
+    font-size:30px;
+    margin-bottom:35px;
+    font-weight:700;
+}
+
+/* ===== الحقول ===== */
+.input-box{
+    margin-bottom:22px;
+}
+
+.input-box input{
+    font-family: var(--font-ar);
+    width:100%;
+    padding:18px 22px;
+    border-radius:50px;
+    border:2px solid var(--primary);
+    font-size:17px;
+    outline:none;
+    transition:0.3s;
+    background:var(--surface-soft);
+    border-radius:25px;
+    font-weight: bold;
+}
+
+.input-box input[readonly]{
+    background:#eef2ff;
+    color:#4b5563;
+    cursor:not-allowed;
+}
+
+.input-box input:focus{
+    border-color:var(--primary-dark);
+    box-shadow:0 0 10px rgba(45,105,255,0.24);
+}
+
+.input-box input::placeholder{
+    color:#999;
+}
+
+/* ===== الأزرار ===== */
+.buttons{
+    display:flex;
+    gap:15px;
+    margin-top:20px;
+}
+
+.btn{
+    font-family: var(--font-ar);
+    font-weight: bold;
+    flex:1;
+    padding:16px;
+    border-radius:25px;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    border:none;
+    transition:0.3s;
+}
+
+.btn-confirm{
+    background:var(--primary);
+    color:#fff;
+    box-shadow:var(--shadow);
+}
+
+.btn-confirm:hover{
+    transform:translateY(-3px);
+    background:var(--primary-dark);
+}
+
+.btn-back{
+    background:#e5e5e5;
+    color:#333;
+    box-shadow:0 8px 20px #33333338;
+}
+
+.btn-back:hover{
+    background:#dcdcdc;
+    transform:translateY(-3px);
+}
+
+.logout-profile{
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: var(--primary);
+  border: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.logout-profile img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+/* موبايل */
+@media(max-width:640px){
+    .top-section{
+        height:190px;
+        padding-top:56px;
+    }
+
+    .profile-icon{
+        width:88px;
+        height:88px;
+        margin-bottom:10px;
+    }
+
+    .profile-icon img{
+        width:58px;
+        height:58px;
+    }
+
+    .username{
+        font-size:24px;
+    }
+
+    .card{
+        margin-top:18px;
+        width:94%;
+        padding:24px 16px;
+        border-radius:20px;
+    }
+
+    .card h2{
+        font-size:24px;
+        margin-bottom:20px;
+    }
+
+    .input-box{
+        margin-bottom:14px;
+    }
+
+    .input-box input{
+        padding:14px 16px;
+        font-size:16px;
+    }
+
+    .buttons{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .btn{
+        width:100%;
+        padding:14px;
+        font-size:17px;
+    }
+
+    .logout-profile{
+        top:12px;
+        left:12px;
+        width:48px;
+        height:48px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-section">
+    <div class="profile-icon"><img src="images/profile.svg" alt="أيقونة المستخدم"></div>
+    <div class="username" id="displayName">اسمك</div>
+</div>
+
+<div class="card">
+    <h2>الملف الشخصي</h2>
+
+    <div class="input-box">
+        <input type="email" id="emailInput" placeholder="إيميل الحساب" readonly>
+    </div>
+
+    <div class="input-box">
+        <input type="text" id="nameInput" placeholder="ادخل اسمك">
+    </div>
+
+    <div class="input-box">
+        <input type="text" id="phoneInput" placeholder="ادخل رقم الهاتف">
+    </div>
+
+    <div class="buttons">
+        <button class="btn btn-confirm" onclick="saveProfile()">تأكيد</button>
+        <button class="btn btn-back" onclick="window.location.href='dashboard.html'">رجوع</button>
+    </div>
+</div>
+
+<a href="#" id="logoutLink" class="logout-profile">
+  <img src="images/Logout.svg" alt="تسجيل الخروج">
+</a>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+    apiKey: "AIzaSyBuAEaKTNcxqX0bmjvLMNzYvb4wKSkVUE4",
+    authDomain: "makani-platform.firebaseapp.com",
+    databaseURL: "https://makani-platform-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "makani-platform",
+    storageBucket: "makani-platform.firebasestorage.app",
+    messagingSenderId: "901782614124",
+    appId: "1:901782614124:web:a40a10263ac927c9366849",
+    measurementId: "G-GSYYY917LD"
+};
+
+if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+}
+
+const auth = firebase.auth();
+let currentUser = null;
+const db = firebase.database();
+const logoutLink = document.getElementById("logoutLink");
+
+/* تحميل الاسم المخزن عند فتح الصفحة */
+auth.onAuthStateChanged((user) => {
+    if(!user){
+        window.location.href = "index.html";
+        return;
+    }
+
+    currentUser = user;
+    const email = user.email || "";
+    document.getElementById("emailInput").value = email;
+
+    db.ref("bookings/" + user.uid).once("value")
+    .then(snapshot => {
+        const data = snapshot.val() || {};
+        const savedName = (data.profileName || (email ? email.split("@")[0] : "")).trim();
+        const savedPhone = (data.profilePhone || "").trim();
+
+        document.getElementById("displayName").innerText = savedName || "اسمك";
+        document.getElementById("nameInput").value = savedName;
+        document.getElementById("phoneInput").value = savedPhone;
+    })
+    .catch(() => {
+        const fallbackName = (email ? email.split("@")[0] : "").trim();
+        document.getElementById("displayName").innerText = fallbackName || "اسمك";
+        document.getElementById("nameInput").value = fallbackName;
+        document.getElementById("phoneInput").value = "";
+    });
+});
+
+/* حفظ الاسم وتحديثه ثم الانتقال */
+function saveProfile(){
+    let name = document.getElementById("nameInput").value.trim();
+    let phone = document.getElementById("phoneInput").value.trim();
+
+    if(!currentUser){
+        alert("انتظر تحميل بيانات الحساب");
+        return;
+    }
+
+    if(name === ""){
+        alert("الرجاء إدخال اسم");
+        return;
+    }
+
+    // تحديث الاسم بالأعلى
+    document.getElementById("displayName").innerText = name;
+
+    db.ref("bookings/" + currentUser.uid).update({
+        profileEmail: currentUser.email || "",
+        profileName: name,
+        profilePhone: phone
+    })
+    .then(() => {
+        alert("تم حفظ بيانات الملف الشخصي");
+    })
+    .catch((error) => {
+        alert("تعذر حفظ البيانات: " + (error && error.message ? error.message : ""));
+    });
+
+}
+
+logoutLink.addEventListener("click", async (e) => {
+    e.preventDefault();
+    try{
+        await auth.signOut();
+    } finally {
+        window.location.href = "index.html";
+    }
+});
+
+</script>
+
+</body>
+</html>
